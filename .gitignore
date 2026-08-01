@@ -1,0 +1,21 @@
+# Кеш модулів і провайдерів — не комітимо.
+# А ось .terraform.lock.hcl комітити ПОТРІБНО: він фіксує версії провайдерів
+# і гарантує однаковий результат init у всіх, хто клонує репозиторій.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!example.tfvars
+override.tf
+override.tf.json
+*_override.tf
+.terraformrc
+terraform.rc
+kubeconfig*
+
+# Збережені плани — бінарні й можуть містити значення секретів
+tfplan
+*.tfplan
+
+.DS_Store
