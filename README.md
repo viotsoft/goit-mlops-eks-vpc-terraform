@@ -231,6 +231,16 @@ kubectl get nodes -L workload -L eks.amazonaws.com/nodegroup
 kubectl describe nodes -l workload=gpu | grep -i taint
 ```
 
+Скриншоти перевірок — у [`docs/screenshots/`](docs/screenshots/).
+
+![kubectl get nodes](docs/screenshots/01-kubectl-get-nodes.png)
+
+Перевірка, що workload-ізоляція справді працює: под із `nodeSelector:
+workload=gpu` **без** toleration лишається `Pending`, а з toleration —
+запускається на GPU-ноді.
+
+![workload isolation](docs/screenshots/07-workload-isolation.png)
+
 ---
 
 ## Видалення ресурсів
